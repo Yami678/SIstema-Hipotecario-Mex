@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ Backend API (Java)",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "sistema.Main",
+      "classPaths": ["backend/bin"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "▶ Frontend Avalonia (C#)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "3. Ejecutar frontend Avalonia",
+      "program": "${workspaceFolder}/frontend/bin/Debug/net10.0/SistemaHipotecario",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}

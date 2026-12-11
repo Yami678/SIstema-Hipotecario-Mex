@@ -1,0 +1,120 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SistemaHipotecario.Views.SimulacionView">
+
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1040" HorizontalAlignment="Left">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Paso 3 · Simulación" Classes="titulo" />
+        <TextBlock Text="Configure las condiciones del crédito y aplique las bonificaciones disponibles."
+                   Classes="muted" />
+      </StackPanel>
+
+      <!-- ==================== Condiciones ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Condiciones del crédito" Classes="seccion" />
+
+          <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Grid.Column="0" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Valor del inmueble (MXN)" Classes="etiqueta" />
+                <TextBox Text="{Binding ValorTexto}" Watermark="1,800,000" />
+                <TextBlock Text="{Binding ValorFormateado}" Classes="hint" />
+              </StackPanel>
+
+              <StackPanel Spacing="5">
+                <TextBlock Text="Enganche (MXN)" Classes="etiqueta" />
+                <TextBox Text="{Binding EngancheTexto}" Watermark="360,000" />
+                <TextBlock Text="{Binding EnganchePctTexto}" Classes="hint" />
+              </StackPanel>
+
+              <StackPanel Spacing="5">
+                <TextBlock Text="Plazo" Classes="etiqueta" />
+                <ComboBox ItemsSource="{Binding EtiquetasPlazo}"
+                          SelectedIndex="{Binding PlazoIndex}"
+                          HorizontalAlignment="Stretch" />
+                <TextBlock Text="{Binding PlazoTexto}" Classes="hint" />
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Tasa anual (%)" Classes="etiqueta" />
+                <TextBox Text="{Binding TasaTexto}" Watermark="10.5" />
+                <TextBlock Text="{Binding TasaBaseTexto}" Classes="hint" />
+              </StackPanel>
+
+              <StackPanel Spacing="5">
+                <TextBlock Text="Tipo de tasa" Classes="etiqueta" />
+                <StackPanel Orientation="Horizontal" Spacing="18">
+                  <RadioButton Content="Fija" IsChecked="{Binding EsTasaFija}" />
+                  <RadioButton Content="Variable" IsChecked="{Binding EsTasaVariable}" />
+                </StackPanel>
+              </StackPanel>
+
+              <StackPanel Spacing="5">
+                <TextBlock Text="Ingreso mensual del solicitante (MXN)" Classes="etiqueta" />
+                <TextBox Text="{Binding IngresoTexto}" Watermark="45,000" />
+                <TextBlock Text="{Binding IngresoFormateado}" Classes="hint" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Bonificaciones ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Bonificaciones aplicables" Classes="seccion" />
+          <TextBlock Text="Cada bonificación reduce la tasa anual en los puntos indicados (piso de tasa 6.00%)."
+                     Classes="muted" />
+
+          <ItemsControl ItemsSource="{Binding Bonificaciones}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="fila">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <CheckBox Content="{Binding Nombre}" IsChecked="{Binding Activa}" />
+                    <Border Grid.Column="1" Classes="chip verde">
+                      <TextBlock Text="{Binding DescuentoTexto}"
+                                 Classes="verde"
+                                 FontSize="13"
+                                 FontWeight="SemiBold" />
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Errores ==================== -->
+      <Border Classes="mensajeError" IsVisible="{Binding HayErrores}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="La simulación no pudo completarse:" Classes="error" FontWeight="SemiBold" />
+          <ItemsControl ItemsSource="{Binding Errores}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding}" Classes="error" Margin="0,1" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="mensajeError" IsVisible="{Binding HayMensajeError}">
+        <TextBlock Text="{Binding MensajeError}" Classes="error" />
+      </Border>
+
+      <!-- ==================== Simular ==================== -->
+      <Button Classes="primary grande"
+              Content="Simular crédito"
+              Command="{Binding SimularCommand}"
+              HorizontalAlignment="Stretch" />
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

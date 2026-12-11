@@ -1,0 +1,223 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SistemaHipotecario.Views.ResultadoView">
+
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1080" HorizontalAlignment="Left">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Paso 4 · Resultado de la simulación" Classes="titulo" />
+        <TextBlock Text="Costo total, ahorro generado y capacidad de pago del solicitante."
+                   Classes="muted" />
+      </StackPanel>
+
+      <!-- Aviso no bloqueante de fijación del crédito -->
+      <Border Classes="mensajeAviso" IsVisible="{Binding HayAvisoCredito}">
+        <TextBlock Text="{Binding AvisoCredito}" Classes="aviso" />
+      </Border>
+
+      <!-- ==================== Fila principal ==================== -->
+      <Grid ColumnDefinitions="*,18,*,18,*">
+        <!-- Mensualidad -->
+        <Border Grid.Column="0" Classes="card" Padding="20">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Mensualidad" Classes="etiqueta" FontSize="13.5" />
+            <TextBlock Text="{Binding MensualidadTexto}" Classes="cifra" />
+            <TextBlock Text="Pago mensual constante · amortización francesa"
+                       Classes="muted" />
+          </StackPanel>
+        </Border>
+
+        <!-- CAT -->
+        <Border Grid.Column="2" Classes="card" Padding="20">
+          <StackPanel Spacing="6">
+            <TextBlock Text="CAT" Classes="etiqueta" FontSize="13.5" />
+            <TextBlock Text="{Binding CatTexto}" Classes="cifra" />
+            <TextBlock Text="Costo Anual Total (comisión de apertura y gastos estimados incluidos)"
+                       Classes="muted" />
+          </StackPanel>
+        </Border>
+
+        <!-- Tasa aplicada -->
+        <Border Grid.Column="4" Classes="card" Padding="20">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Tasa aplicada" Classes="etiqueta" FontSize="13.5" />
+            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+              <TextBlock Text="{Binding TasaBaseTexto}"
+                         Classes="cifraChica"
+                         TextDecorations="Strikethrough"
+                         Foreground="#94A3B8" />
+              <TextBlock Text="→" FontSize="22" Foreground="#94A3B8" />
+              <TextBlock Text="{Binding TasaBonificadaTexto}"
+                         Classes="cifraChica"
+                         Classes.verde="{Binding HayDescuento}" />
+            </StackPanel>
+            <TextBlock Text="{Binding DescuentoTexto}"
+                       Classes="ok"
+                       IsVisible="{Binding HayDescuento}" />
+            <Border Classes="chip azul" IsVisible="{Binding EsVariable}">
+              <TextBlock Text="Tasa variable referenciada"
+                         Classes="azul"
+                         FontSize="12.5"
+                         FontWeight="Medium" />
+            </Border>
+            <TextBlock Text="Sin bonificaciones la tasa se mantiene en la base."
+                       Classes="muted"
+                       IsVisible="{Binding !HayDescuento}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- ==================== Fila secundaria ==================== -->
+      <Grid ColumnDefinitions="*,18,*,18,*">
+        <!-- Ahorro -->
+        <Border Grid.Column="0" Classes="card" Padding="20">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Ahorro por bonificación" Classes="etiqueta" FontSize="13.5" />
+            <TextBlock Text="{Binding AhorroMensualTexto}"
+                       Classes="cifraChica"
+                       Classes.verde="{Binding HayAhorro}" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="al mes ·" Classes="muted" />
+              <TextBlock Text="{Binding AhorroTotalTexto}" Classes="ok" FontWeight="SemiBold" />
+              <TextBlock Text="en total" Classes="muted" />
+            </StackPanel>
+            <TextBlock Text="Sin bonificación la mensualidad sería:"
+                       Classes="muted" />
+            <TextBlock Text="{Binding MensualidadSinBonifTexto}" Classes="texto" FontWeight="Medium" />
+          </StackPanel>
+        </Border>
+
+        <!-- Capacidad de pago -->
+        <Border Grid.Column="2" Classes="card" Padding="20">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Capacidad de pago" Classes="etiqueta" FontSize="13.5" />
+            <TextBlock Text="{Binding CapacidadTexto}"
+                       Classes="cifraChica"
+                       Classes.verde="{Binding CapacidadOk}"
+                       Classes.rojo="{Binding CapacidadRiesgo}" />
+            <TextBlock Text="✓ Dentro del límite recomendado (≤ 40% de los ingresos)"
+                       Classes="ok"
+                       IsVisible="{Binding CapacidadOk}" />
+            <TextBlock Text="✕ Supera el 40% de los ingresos"
+                       Classes="error"
+                       IsVisible="{Binding CapacidadRiesgo}" />
+            <Grid ColumnDefinitions="Auto,*" Margin="0,4,0,0">
+              <TextBlock Text="Ingresos:" Classes="muted" />
+              <TextBlock Grid.Column="1" Text="{Binding IngresoTexto}"
+                         Classes="muted" FontWeight="Medium" HorizontalAlignment="Right" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Resumen -->
+        <Border Grid.Column="4" Classes="card" Padding="20">
+          <StackPanel Spacing="7">
+            <TextBlock Text="Resumen del crédito" Classes="etiqueta" FontSize="13.5" />
+            <Grid ColumnDefinitions="Auto,*">
+              <TextBlock Text="Monto crédito" Classes="muted" />
+              <TextBlock Grid.Column="1" Text="{Binding MontoCreditoTexto}"
+                         Classes="texto" FontWeight="Medium" HorizontalAlignment="Right" />
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <TextBlock Text="Enganche" Classes="muted" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                <TextBlock Text="{Binding EngancheMontoTexto}" Classes="texto" FontWeight="Medium" />
+                <TextBlock Text="·" Classes="muted" />
+                <TextBlock Text="{Binding EnganchePctTexto}" Classes="texto" FontWeight="Medium" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <TextBlock Text="Plazo" Classes="muted" />
+              <TextBlock Grid.Column="1" Text="{Binding PlazoTexto}"
+                         Classes="texto" FontWeight="Medium" HorizontalAlignment="Right" />
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <TextBlock Text="Total intereses" Classes="muted" />
+              <TextBlock Grid.Column="1" Text="{Binding TotalInteresesTexto}"
+                         Classes="texto" FontWeight="Medium" HorizontalAlignment="Right" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- ==================== Bonificaciones aplicadas ==================== -->
+      <Border Classes="card" IsVisible="{Binding HayBonificaciones}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Bonificaciones aplicadas" Classes="seccion" />
+          <ItemsControl ItemsSource="{Binding BonificacionesAplicadas}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="fila">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding Nombre}" Classes="texto" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding DescuentoTasa, StringFormat='−{0:N2} pts'}"
+                               Classes="verde"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Right" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Tabla de amortización ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Tabla de amortización" Classes="seccion" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding PlazoTexto}"
+                       Classes="muted"
+                       VerticalAlignment="Center" />
+          </Grid>
+
+          <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <Border Classes="tblHeader">
+                <Grid ColumnDefinitions="54,92,1*,1*,1*,1*,1*">
+                  <TextBlock Text="Núm." Classes="tblH" />
+                  <TextBlock Grid.Column="1" Text="Fecha" Classes="tblH" />
+                  <TextBlock Grid.Column="2" Text="Saldo inicial" Classes="tblH" TextAlignment="Right" />
+                  <TextBlock Grid.Column="3" Text="Pago" Classes="tblH" TextAlignment="Right" />
+                  <TextBlock Grid.Column="4" Text="Interés" Classes="tblH" TextAlignment="Right" />
+                  <TextBlock Grid.Column="5" Text="Abono capital" Classes="tblH" TextAlignment="Right" />
+                  <TextBlock Grid.Column="6" Text="Saldo final" Classes="tblH" TextAlignment="Right" />
+                </Grid>
+              </Border>
+
+              <ItemsControl ItemsSource="{Binding Tabla}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Classes="tblRow">
+                      <Grid ColumnDefinitions="54,92,1*,1*,1*,1*,1*">
+                        <TextBlock Text="{Binding Numero}" Classes="tblC" />
+                        <TextBlock Grid.Column="1" Text="{Binding FechaTexto}" Classes="tblC" />
+                        <TextBlock Grid.Column="2" Text="{Binding SaldoInicialTexto}" Classes="tblC" TextAlignment="Right" />
+                        <TextBlock Grid.Column="3" Text="{Binding PagoTexto}" Classes="tblC" TextAlignment="Right" />
+                        <TextBlock Grid.Column="4" Text="{Binding InteresTexto}" Classes="tblC" TextAlignment="Right" />
+                        <TextBlock Grid.Column="5" Text="{Binding AbonoCapitalTexto}" Classes="tblC" TextAlignment="Right" />
+                        <TextBlock Grid.Column="6" Text="{Binding SaldoFinalTexto}" Classes="tblC" TextAlignment="Right" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Acciones ==================== -->
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Classes="secundario" Content="← Anterior" Command="{Binding AnteriorCommand}" />
+        <Button Classes="primary" Content="Siguiente a evaluación →" Command="{Binding SiguienteCommand}" />
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

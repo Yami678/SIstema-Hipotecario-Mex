@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "name": "backend-java", "path": "backend" },
+    { "name": "frontend-csharp", "path": "frontend" },
+    { "name": "docs", "path": "docs" }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "terminal.integrated.cwd": "${workspaceFolder}"
+  }
+}

@@ -1,0 +1,209 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SistemaHipotecario.Views.EvaluacionView">
+
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1080" HorizontalAlignment="Left">
+
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Paso 5 · Evaluación" Classes="titulo" />
+          <TextBlock Text="Evalúe el expediente y aplique las transiciones del flujo con supervisión humana (HITL)."
+                     Classes="muted" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Border Classes="chipId">
+            <TextBlock Text="{Binding ExpedienteIdTexto}" Foreground="White" FontSize="12.5" />
+          </Border>
+          <Border Classes="chipEstado">
+            <TextBlock Text="{Binding EstadoTexto}" Foreground="White" FontSize="12.5" FontWeight="SemiBold" />
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <!-- ==================== Evaluar ==================== -->
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Dictamen del expediente" Classes="seccion" />
+            <TextBlock Text="Ejecuta la validación KYC, la revisión documental y la prueba de solvencia."
+                       Classes="muted" />
+          </StackPanel>
+          <Button Grid.Column="1"
+                  Classes="primary grande"
+                  Content="Evaluar expediente"
+                  Command="{Binding EvaluarCommand}"
+                  IsEnabled="{Binding HayExpediente}"
+                  VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- ==================== Mensajes ==================== -->
+      <Border Classes="mensajeOk" IsVisible="{Binding HayMensajeOk}">
+        <TextBlock Text="{Binding MensajeOk}" Classes="ok" />
+      </Border>
+      <Border Classes="mensajeError" IsVisible="{Binding HayMensajeError}">
+        <TextBlock Text="{Binding MensajeError}" Classes="error" />
+      </Border>
+
+      <!-- ==================== Resultado de la evaluación ==================== -->
+      <Border Classes="card" IsVisible="{Binding HayEvaluacion}">
+        <StackPanel Spacing="16">
+
+          <!-- Badge + motivos -->
+          <StackPanel Spacing="8">
+            <Border Classes="badge verde"
+                    Classes.verde="{Binding EsPrecalificado}"
+                    Classes.ambar="{Binding EsObservado}"
+                    Classes.rojo="{Binding EsRechazado}">
+              <TextBlock Text="{Binding DictamenTexto}"
+                         FontSize="17"
+                         FontWeight="SemiBold"
+                         Classes.verde="{Binding EsPrecalificado}"
+                         Classes.ambar="{Binding EsObservado}"
+                         Classes.rojo="{Binding EsRechazado}" />
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Motivos}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding}" Classes="listaItem" Margin="0,2" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="Sin observaciones: el expediente cumple con todas las reglas de negocio."
+                       Classes="ok"
+                       IsVisible="{Binding !HayMotivos}" />
+          </StackPanel>
+
+          <Separator Background="#E6EAF1" />
+
+          <!-- Bloques: KYC / Documentación / Solvencia -->
+          <Grid ColumnDefinitions="*,18,*,18,*">
+
+            <!-- KYC -->
+            <Border Grid.Column="0" Classes="cardPlana">
+              <StackPanel Spacing="8">
+                <TextBlock Text="KYC" Classes="seccion" FontSize="14.5" />
+                <ItemsControl ItemsSource="{Binding Kyc.Errores}" IsVisible="{Binding KycHayErrores}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding}" Classes="error" Margin="0,2" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Kyc.Advertencias}" IsVisible="{Binding KycHayAdvertencias}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding}" Classes="aviso" Margin="0,2" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="CURP, RFC y NSS correctos y sin advertencias."
+                           Classes="ok"
+                           IsVisible="{Binding KycOk}" />
+              </StackPanel>
+            </Border>
+
+            <!-- Documentación -->
+            <Border Grid.Column="2" Classes="cardPlana">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Documentación" Classes="seccion" FontSize="14.5" />
+                <TextBlock Text="{Binding DocumentacionResumen}" Classes="texto" FontWeight="Medium" />
+                <TextBlock Text="Faltantes:" Classes="etiqueta" IsVisible="{Binding HayFaltantes}" />
+                <ItemsControl ItemsSource="{Binding Faltantes}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding}" Classes="listaItem" Margin="0,2" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="✓ Documentación completa." Classes="ok" IsVisible="{Binding DocumentacionCompleto}" />
+              </StackPanel>
+            </Border>
+
+            <!-- Solvencia -->
+            <Border Grid.Column="4" Classes="cardPlana">
+              <StackPanel Spacing="7">
+                <TextBlock Text="Solvencia" Classes="seccion" FontSize="14.5" />
+                <Grid ColumnDefinitions="Auto,*">
+                  <TextBlock Text="Capacidad de pago" Classes="muted" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Solvencia.CapacidadPagoPct, StringFormat='{}{0:N2}%'}"
+                             Classes="texto"
+                             FontWeight="Medium"
+                             HorizontalAlignment="Right" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <TextBlock Text="Enganche" Classes="muted" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Solvencia.EnganchePct, StringFormat='{}{0:N2}%'}"
+                             Classes="texto"
+                             FontWeight="Medium"
+                             HorizontalAlignment="Right" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <TextBlock Text="Score Buró" Classes="muted" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Solvencia.ScoreBuro}"
+                             Classes="texto"
+                             FontWeight="Medium"
+                             HorizontalAlignment="Right" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <TextBlock Text="Riesgo Buró" Classes="muted" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Solvencia.RiesgoBuro}"
+                             Classes="texto"
+                             FontWeight="Medium"
+                             HorizontalAlignment="Right" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <TextBlock Text="Antigüedad mínima" Classes="muted" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Solvencia.MinAntiguedadAnios, StringFormat='{}{0} años'}"
+                             Classes="texto"
+                             FontWeight="Medium"
+                             HorizontalAlignment="Right" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Transiciones HITL ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Transiciones HITL" Classes="seccion" />
+          <TextBlock Text="Ninguna aprobación se realiza sin firma de un responsable humano."
+                     Classes="muted" />
+
+          <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Text="Responsable *" Classes="etiqueta" />
+              <TextBox Text="{Binding Responsable}" Watermark="Lic. Ramírez" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="5">
+              <TextBlock Text="Comentario" Classes="etiqueta" />
+              <TextBox Text="{Binding Comentario}" Watermark="Expediente validado" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="primary" Content="Avanzar al siguiente estado"
+                    Command="{Binding AvanzarCommand}" />
+            <Button Classes="secundario" Content="Rechazar"
+                    Command="{Binding RechazarCommand}" />
+            <Button Classes="acento" Content="Aprobar (HITL)"
+                    Command="{Binding AprobarHitlCommand}" />
+          </StackPanel>
+
+          <TextBlock Text="AVANZAR avanza un paso en el flujo · RECHAZAR deriva a RECHAZADO (solo desde EVALUACION o APROBACION_HITL) · APROBAR_HITL aprueba desde APROBACION_HITL."
+                     Classes="muted" />
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

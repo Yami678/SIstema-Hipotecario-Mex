@@ -1,0 +1,19 @@
+# Backend
+backend/bin/
+*.class
+
+# Frontend
+frontend/bin/
+frontend/obj/
+frontend/.vs/
+
+# Datos de demostración (se regeneran con POST /sembrar)
+data/expedientes.json
+
+# Sistema
+.DS_Store
+*.log
+
+# Cachés de pruebas (Python)
+__pycache__/
+.pytest_cache/

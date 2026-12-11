@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Compilar backend Java",
+      "type": "shell",
+      "command": "./scripts/compilar.sh",
+      "problemMatcher": ["$javac"],
+      "group": "build"
+    },
+    {
+      "label": "2. Arrancar API (backend :8081)",
+      "type": "shell",
+      "command": "./scripts/arrancar-api.sh",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "3. Ejecutar frontend Avalonia",
+      "type": "shell",
+      "command": "dotnet run",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "4. Suite de pruebas (pytest)",
+      "type": "shell",
+      "command": "python3 -m pytest tests/ -v",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "5. Demo de la API (curl)",
+      "type": "shell",
+      "command": "./scripts/demo-api.sh",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

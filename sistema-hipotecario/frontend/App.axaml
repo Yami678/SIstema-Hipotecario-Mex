@@ -1,0 +1,451 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SistemaHipotecario.ViewModels"
+             xmlns:views="clr-namespace:SistemaHipotecario.Views"
+             x:Class="SistemaHipotecario.App"
+             RequestedThemeVariant="Light">
+
+  <Application.DataTemplates>
+    <!-- Mapeo ViewModel -> Vista (bindings clásicos, sin compiled bindings) -->
+    <DataTemplate DataType="{x:Type vm:WizardViewModel}">
+      <views:WizardView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SolicitanteViewModel}">
+      <views:SolicitanteView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:InmuebleViewModel}">
+      <views:InmuebleView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SimulacionViewModel}">
+      <views:SimulacionView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ResultadoViewModel}">
+      <views:ResultadoView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:EvaluacionViewModel}">
+      <views:EvaluacionView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ExpedientesViewModel}">
+      <views:ExpedientesView />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- ============================== Base ============================== -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="fonts:Inter#Inter" />
+      <Setter Property="Background" Value="#F4F6F9" />
+      <Setter Property="Foreground" Value="#1E293B" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style Selector="TextBlock.titulo">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#1B3A5C" />
+    </Style>
+    <Style Selector="TextBlock.subtitulo">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#1B3A5C" />
+    </Style>
+    <Style Selector="TextBlock.etiqueta">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="#475569" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#7C8AA0" />
+    </Style>
+    <Style Selector="TextBlock.texto">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="#1E293B" />
+    </Style>
+    <Style Selector="TextBlock.cifra">
+      <Setter Property="FontSize" Value="34" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#1B3A5C" />
+    </Style>
+    <Style Selector="TextBlock.cifraChica">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#1B3A5C" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#DC2626" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.ok">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#16A34A" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.aviso">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#D97706" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.verde">
+      <Setter Property="Foreground" Value="#16A34A" />
+    </Style>
+    <Style Selector="TextBlock.ambar">
+      <Setter Property="Foreground" Value="#D97706" />
+    </Style>
+    <Style Selector="TextBlock.rojo">
+      <Setter Property="Foreground" Value="#DC2626" />
+    </Style>
+    <Style Selector="TextBlock.azul">
+      <Setter Property="Foreground" Value="#1B3A5C" />
+    </Style>
+    <Style Selector="TextBlock.obligatorio">
+      <Setter Property="Foreground" Value="#DC2626" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.numTexto">
+      <Setter Property="Foreground" Value="#64748B" />
+    </Style>
+    <Style Selector="TextBlock.numTexto.actual">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="TextBlock.numTexto.completado">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#0E9F9F" />
+    </Style>
+
+    <!-- ============================= Tarjetas ============================ -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#E6EAF1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="22" />
+      <Setter Property="BoxShadow" Value="0 3 10 0 #14000000" />
+    </Style>
+    <Style Selector="Border.cardPlana">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#E6EAF1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style Selector="Border.fila">
+      <Setter Property="Background" Value="#FAFBFD" />
+      <Setter Property="BorderBrush" Value="#EDF1F6" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+
+    <!-- ============================ Mensajes ============================= -->
+    <Style Selector="Border.bannerError">
+      <Setter Property="Background" Value="#FEE2E2" />
+      <Setter Property="BorderBrush" Value="#FECACA" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="16,12" />
+    </Style>
+    <Style Selector="Border.mensajeError">
+      <Setter Property="Background" Value="#FEE2E2" />
+      <Setter Property="BorderBrush" Value="#FECACA" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,11" />
+    </Style>
+    <Style Selector="Border.mensajeOk">
+      <Setter Property="Background" Value="#DCFCE7" />
+      <Setter Property="BorderBrush" Value="#BBF7D0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,11" />
+    </Style>
+    <Style Selector="Border.mensajeInfo">
+      <Setter Property="Background" Value="#E0F2FE" />
+      <Setter Property="BorderBrush" Value="#BAE6FD" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,11" />
+    </Style>
+    <Style Selector="Border.mensajeAviso">
+      <Setter Property="Background" Value="#FEF3C7" />
+      <Setter Property="BorderBrush" Value="#FDE68A" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,11" />
+    </Style>
+
+    <!-- ============================= Chips =============================== -->
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="#F1F5F9" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="11,4" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.chip.verde">
+      <Setter Property="Background" Value="#DCFCE7" />
+      <Setter Property="BorderBrush" Value="#86EFAC" />
+    </Style>
+    <Style Selector="Border.chip.rojo">
+      <Setter Property="Background" Value="#FEE2E2" />
+      <Setter Property="BorderBrush" Value="#FCA5A5" />
+    </Style>
+    <Style Selector="Border.chip.ambar">
+      <Setter Property="Background" Value="#FEF3C7" />
+      <Setter Property="BorderBrush" Value="#FDE68A" />
+    </Style>
+    <Style Selector="Border.chip.azul">
+      <Setter Property="Background" Value="#E3EDF7" />
+      <Setter Property="BorderBrush" Value="#BBD3EA" />
+    </Style>
+    <Style Selector="Border.chipEstado">
+      <Setter Property="Background" Value="#0E9F9F" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="13,5" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Border.chipId">
+      <Setter Property="Background" Value="#1B3A5C" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="13,5" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Border.badge">
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="18,9" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.badge.verde">
+      <Setter Property="Background" Value="#DCFCE7" />
+      <Setter Property="BorderBrush" Value="#16A34A" />
+    </Style>
+    <Style Selector="Border.badge.ambar">
+      <Setter Property="Background" Value="#FEF3C7" />
+      <Setter Property="BorderBrush" Value="#D97706" />
+    </Style>
+    <Style Selector="Border.badge.rojo">
+      <Setter Property="Background" Value="#FEE2E2" />
+      <Setter Property="BorderBrush" Value="#DC2626" />
+    </Style>
+
+    <!-- ============================ Botones ============================== -->
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#1B3A5C" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Background" Value="#24507C" />
+    </Style>
+    <Style Selector="Button.primary:pressed">
+      <Setter Property="Background" Value="#152E49" />
+    </Style>
+    <Style Selector="Button.primary:disabled">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+    <Style Selector="Button.acento">
+      <Setter Property="Background" Value="#0E9F9F" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.acento:pointerover">
+      <Setter Property="Background" Value="#0B8A8A" />
+    </Style>
+    <Style Selector="Button.peligro">
+      <Setter Property="Background" Value="#DC2626" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.peligro:pointerover">
+      <Setter Property="Background" Value="#B91C1C" />
+    </Style>
+    <Style Selector="Button.secundario">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1B3A5C" />
+      <Setter Property="BorderBrush" Value="#C7D2E0" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.secundario:pointerover">
+      <Setter Property="Background" Value="#EEF3F9" />
+    </Style>
+    <Style Selector="Button.grande">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="Padding" Value="32,15" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinHeight" Value="52" />
+    </Style>
+    <Style Selector="Button.chico">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="MinHeight" Value="30" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#B7C9DC" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="15,8" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="Button.nav:pointerover">
+      <Setter Property="Background" Value="#24507C" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.nav.navActivo">
+      <Setter Property="Background" Value="#0E9F9F" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- ======================= Stepper de pasos ========================== -->
+    <Style Selector="Button.paso">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="Button.paso:pointerover">
+      <Setter Property="Background" Value="#EDF3FA" />
+    </Style>
+    <Style Selector="Button.paso.actual">
+      <Setter Property="Background" Value="#E3EDF7" />
+    </Style>
+    <Style Selector="Border.pasoNum">
+      <Setter Property="Width" Value="26" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="CornerRadius" Value="13" />
+      <Setter Property="Background" Value="#E2E8F0" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Border.pasoNum.actual">
+      <Setter Property="Background" Value="#1B3A5C" />
+    </Style>
+    <Style Selector="Border.pasoNum.completado">
+      <Setter Property="Background" Value="#16A34A" />
+    </Style>
+    <Style Selector="TextBlock.flecha">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Foreground" Value="#94A3B8" />
+      <Setter Property="Margin" Value="4,0,8,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- ===================== Formularios / campos ======================== -->
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderBrush" Value="#D6DCE5" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="SelectionBrush" Value="#0E9F9F" />
+    </Style>
+    <Style Selector="TextBox:focus">
+      <Setter Property="BorderBrush" Value="#0E9F9F" />
+    </Style>
+    <!-- Retroalimentación de validación en línea (Paso 1 · KYC) -->
+    <Style Selector="TextBox.valido">
+      <Setter Property="BorderBrush" Value="#16A34A" />
+    </Style>
+    <Style Selector="TextBox.invalido">
+      <Setter Property="BorderBrush" Value="#DC2626" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderBrush" Value="#D6DCE5" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="MinHeight" Value="38" />
+    </Style>
+    <Style Selector="ComboBox:focus">
+      <Setter Property="BorderBrush" Value="#0E9F9F" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="#334155" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="RadioButton">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="#334155" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBoxItem:selected">
+      <Setter Property="Background" Value="#E3EDF7" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover">
+      <Setter Property="Background" Value="#F1F6FC" />
+    </Style>
+
+    <!-- ==================== Tabla de amortización ======================== -->
+    <Style Selector="Border.tblHeader">
+      <Setter Property="Background" Value="#1B3A5C" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="10,9" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="TextBlock.tblH">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Border.tblRow">
+      <Setter Property="Background" Value="#FAFBFD" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="Margin" Value="0,0,0,3" />
+    </Style>
+    <Style Selector="TextBlock.tblC">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Foreground" Value="#334155" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- ===================== Listas de detalle =========================== -->
+    <Style Selector="TextBlock.listaItem">
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="Foreground" Value="#334155" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,3" />
+    </Style>
+    <Style Selector="TextBlock.seccion">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#1B3A5C" />
+      <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+  </Application.Styles>
+</Application>

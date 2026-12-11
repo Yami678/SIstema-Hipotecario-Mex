@@ -1,0 +1,324 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SistemaHipotecario.Views.ExpedientesView">
+
+  <Grid ColumnDefinitions="380,20,*">
+
+    <!-- ========================= Listado ========================= -->
+    <Border Classes="card" Padding="0">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Padding="18,16">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="3">
+              <TextBlock Text="Expedientes" Classes="subtitulo" />
+              <TextBlock Text="Seleccione uno para ver el detalle" Classes="muted" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+              <Button Classes="secundario chico" Content="Recargar"
+                      Command="{Binding CargarCommand}" />
+              <Button Classes="secundario chico" Content="Sembrar demo"
+                      Command="{Binding SembrarCommand}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Top" Classes="mensajeError"
+                IsVisible="{Binding HayMensajeError}" Margin="14,0,14,10">
+          <TextBlock Text="{Binding MensajeError}" Classes="error" />
+        </Border>
+
+        <ScrollViewer>
+          <ListBox ItemsSource="{Binding Items}"
+                   SelectedItem="{Binding Seleccionado}"
+                   Margin="14,0,14,14">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="3">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding Id}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#1B3A5C" />
+                    <Border Grid.Column="1" Classes="chip azul">
+                      <TextBlock Text="{Binding Estado}"
+                                 Classes="azul"
+                                 FontSize="11.5"
+                                 FontWeight="SemiBold" />
+                    </Border>
+                  </Grid>
+                  <TextBlock Text="{Binding Nombre}" FontSize="13" Foreground="#334155" />
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding ValorTexto}" Classes="muted" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding DictamenTexto}"
+                               Classes="muted"
+                               FontWeight="Medium" />
+                  </Grid>
+                  <TextBlock Text="{Binding DocumentosTexto}" Classes="muted" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <!-- ========================= Detalle ========================= -->
+    <ScrollViewer Grid.Column="2">
+      <StackPanel Spacing="16" MaxWidth="920" HorizontalAlignment="Left">
+
+        <Border Classes="mensajeInfo" IsVisible="{Binding !HayDetalle}">
+          <TextBlock Text="Seleccione un expediente de la lista para consultar sus datos, documentos, evaluación e historial HITL."
+                     Foreground="#0369A1"
+                     FontSize="13.5"
+                     TextWrapping="Wrap" />
+        </Border>
+
+        <Border Classes="mensajeOk" IsVisible="{Binding HayMensajeOk}">
+          <TextBlock Text="{Binding MensajeOk}" Classes="ok" />
+        </Border>
+
+        <!-- ==================== Encabezado ==================== -->
+        <Border Classes="card" IsVisible="{Binding HayDetalle}">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="6">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="{Binding DetalleId}"
+                           Classes="titulo"
+                           FontSize="20" />
+                <Border Classes="chipEstado">
+                  <TextBlock Text="{Binding DetalleEstado}"
+                             Foreground="White"
+                             FontSize="12.5"
+                             FontWeight="SemiBold" />
+                </Border>
+              </StackPanel>
+              <TextBlock Text="{Binding DetalleFecha}" Classes="muted" />
+            </StackPanel>
+
+            <Border Grid.Column="1"
+                    Classes="badge verde"
+                    Classes.verde="{Binding EsPrecalificado}"
+                    Classes.ambar="{Binding EsObservado}"
+                    Classes.rojo="{Binding EsRechazado}"
+                    IsVisible="{Binding HayEvaluacion}">
+              <TextBlock Text="{Binding DictamenTexto}"
+                         FontSize="15"
+                         FontWeight="SemiBold"
+                         Classes.verde="{Binding EsPrecalificado}"
+                         Classes.ambar="{Binding EsObservado}"
+                         Classes.rojo="{Binding EsRechazado}" />
+            </Border>
+          </Grid>
+        </Border>
+
+        <!-- ==================== Datos ==================== -->
+        <Border Classes="card" IsVisible="{Binding HayDetalle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Datos del expediente" Classes="seccion" />
+            <TextBlock Text="{Binding SolicitanteResumen}" Classes="listaItem" />
+            <TextBlock Text="{Binding IngresosResumen}" Classes="listaItem" />
+            <TextBlock Text="{Binding DomiciliosResumen}" Classes="listaItem" />
+            <TextBlock Text="{Binding InmuebleResumen}" Classes="listaItem" FontWeight="Medium" />
+          </StackPanel>
+        </Border>
+
+        <!-- ==================== Documentación ==================== -->
+        <Border Classes="card" IsVisible="{Binding HayDetalle}">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Documentación" Classes="seccion" />
+
+            <ItemsControl ItemsSource="{Binding DetalleGrupos}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Spacing="8" Margin="0,0,0,12">
+                    <TextBlock Text="{Binding Titulo}" Classes="subtitulo" FontSize="14.5" />
+                    <ItemsControl ItemsSource="{Binding Documentos}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border Classes="fila">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Nombre}"
+                                           Classes="texto"
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="*" Classes="obligatorio" IsVisible="{Binding Obligatorio}" />
+                              </StackPanel>
+                              <CheckBox Grid.Column="1"
+                                        Content="Entregado"
+                                        IsChecked="{Binding Entregado}"
+                                        Margin="16,0" />
+                              <CheckBox Grid.Column="2"
+                                        Content="Vigente"
+                                        IsChecked="{Binding Vigente}"
+                                        IsEnabled="{Binding Entregado}" />
+                            </Grid>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- ==================== Evaluación ==================== -->
+        <Border Classes="card" IsVisible="{Binding HayDetalle}">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Evaluación" Classes="seccion" />
+              <Button Grid.Column="1"
+                      Classes="secundario chico"
+                      Content="Evaluar expediente"
+                      Command="{Binding EvaluarCommand}"
+                      IsVisible="{Binding SinEvaluacion}" />
+            </Grid>
+
+            <TextBlock Text="Este expediente aún no tiene dictamen."
+                       Classes="muted"
+                       IsVisible="{Binding SinEvaluacion}" />
+
+            <StackPanel Spacing="10" IsVisible="{Binding HayEvaluacion}">
+              <ItemsControl ItemsSource="{Binding Motivos}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding}" Classes="listaItem" Margin="0,2" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Grid ColumnDefinitions="*,18,*">
+                <Border Grid.Column="0" Classes="cardPlana">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="KYC" Classes="seccion" FontSize="14" />
+                    <TextBlock Text="{Binding Kyc.CurpValida, StringFormat='CURP: {0}'}"
+                               Classes="listaItem" />
+                    <TextBlock Text="{Binding Kyc.RfcValido, StringFormat='RFC: {0}'}"
+                               Classes="listaItem" />
+                    <TextBlock Text="{Binding Kyc.NssValido, StringFormat='NSS: {0}'}"
+                               Classes="listaItem" />
+                  </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="cardPlana">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="Documentación" Classes="seccion" FontSize="14" />
+                    <TextBlock Text="{Binding Documentacion.Entregados, StringFormat='Entregados: {0}'}"
+                               Classes="listaItem" />
+                    <TextBlock Text="{Binding Documentacion.Obligatorios, StringFormat='Obligatorios: {0}'}"
+                               Classes="listaItem" />
+                    <ItemsControl ItemsSource="{Binding Faltantes}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding}" Classes="error" Margin="0,2" FontSize="12.5" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <Grid ColumnDefinitions="*,18,*">
+                <Border Grid.Column="0" Classes="cardPlana">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="Solvencia" Classes="seccion" FontSize="14" />
+                    <TextBlock Text="{Binding Solvencia.CapacidadPagoPct, StringFormat='Capacidad: {0:N2}%'}"
+                               Classes="listaItem" />
+                    <TextBlock Text="{Binding Solvencia.EnganchePct, StringFormat='Enganche: {0:N2}%'}"
+                               Classes="listaItem" />
+                    <TextBlock Text="{Binding Solvencia.ScoreBuro, StringFormat='Score Buró: {0}'}"
+                               Classes="listaItem" />
+                    <TextBlock Text="{Binding Solvencia.RiesgoBuro, StringFormat='Riesgo: {0}'}"
+                               Classes="listaItem" />
+                  </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="cardPlana">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="Motivos" Classes="seccion" FontSize="14" />
+                    <ItemsControl ItemsSource="{Binding Motivos}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding}" Classes="listaItem" Margin="0,2" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Sin observaciones." Classes="ok" IsVisible="{Binding !HayMotivos}" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- ==================== Historial ==================== -->
+        <Border Classes="card" IsVisible="{Binding HayDetalle}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Historial HITL" Classes="seccion" />
+            <ItemsControl ItemsSource="{Binding Historial}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Classes="fila">
+                    <StackPanel Spacing="3">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding Accion}"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1B3A5C" />
+                        <Border Grid.Column="1" Classes="chip azul">
+                          <TextBlock Text="{Binding Estado}" Classes="azul" FontSize="11.5" />
+                        </Border>
+                      </Grid>
+                      <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="{Binding FechaTexto}" Classes="muted" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Responsable}"
+                                   Classes="muted"
+                                   FontWeight="Medium"
+                                   HorizontalAlignment="Right" />
+                      </Grid>
+                      <TextBlock Text="{Binding Comentario}" Classes="listaItem" FontSize="12.5" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="Sin movimientos registrados." Classes="muted" IsVisible="{Binding !HayHistorial}" />
+          </StackPanel>
+        </Border>
+
+        <!-- ==================== Transiciones ==================== -->
+        <Border Classes="card" IsVisible="{Binding HayDetalle}">
+          <StackPanel Spacing="14">
+            <TextBlock Text="Transiciones del flujo" Classes="seccion" />
+            <TextBlock Text="Avanzar · Rechazar · Aprobar (HITL). El responsable es obligatorio: nada se aprueba sin firma humana."
+                       Classes="muted"
+                       TextWrapping="Wrap" />
+
+            <Grid ColumnDefinitions="*,18,*">
+              <StackPanel Grid.Column="0" Spacing="5">
+                <TextBlock Text="Responsable *" Classes="etiqueta" />
+                <TextBox Text="{Binding Responsable}" Watermark="Lic. Ramírez" />
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="5">
+                <TextBlock Text="Comentario" Classes="etiqueta" />
+                <TextBox Text="{Binding Comentario}" Watermark="Expediente validado" />
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Button Classes="primary" Content="Avanzar" Command="{Binding AvanzarCommand}" />
+              <Button Classes="peligro" Content="Rechazar" Command="{Binding RechazarCommand}" />
+              <Button Classes="acento" Content="Aprobar (HITL)" Command="{Binding AprobarHitlCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+  </Grid>
+</UserControl>

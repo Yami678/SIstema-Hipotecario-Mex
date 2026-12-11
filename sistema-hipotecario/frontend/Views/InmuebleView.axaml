@@ -1,0 +1,174 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SistemaHipotecario.Views.InmuebleView">
+
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1040" HorizontalAlignment="Left">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Paso 2 · Inmueble y documentos" Classes="titulo" />
+        <TextBlock Text="Describa el inmueble, cree el expediente y verifique la documentación entregada."
+                   Classes="muted" />
+      </StackPanel>
+
+      <!-- ==================== Inmueble ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Datos del inmueble" Classes="seccion" />
+
+          <StackPanel Spacing="5">
+            <TextBlock Text="Domicilio del inmueble" Classes="etiqueta" />
+            <TextBox Text="{Binding Domicilio}"
+                     Watermark="Calle Robles 456, Los Mochis, Sinaloa" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Text="Valor del inmueble (MXN)" Classes="etiqueta" />
+              <TextBox Text="{Binding ValorTexto}" Watermark="1,800,000" />
+              <TextBlock Text="{Binding ValorFormateado}" Classes="hint" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Tipo de inmueble" Classes="etiqueta" />
+                <ComboBox ItemsSource="{Binding TiposInmueble}"
+                          SelectedItem="{Binding Tipo}"
+                          HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Tipo de crédito" Classes="etiqueta" />
+                <ComboBox ItemsSource="{Binding TiposCredito}"
+                          SelectedItem="{Binding TipoCredito}"
+                          HorizontalAlignment="Stretch" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Expediente ==================== -->
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Expediente" Classes="seccion" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Border Classes="chipId" IsVisible="{Binding HayExpediente}">
+                <TextBlock Text="{Binding ExpedienteIdTexto}"
+                           Foreground="White"
+                           FontSize="13"
+                           FontWeight="SemiBold" />
+              </Border>
+              <TextBlock Text="Aún no se ha creado el expediente."
+                         Classes="muted"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding !HayExpediente}" />
+            </StackPanel>
+            <TextBlock Text="El expediente se crea con estado CAPTURA y conserva los datos del solicitante del paso 1."
+                       Classes="muted" />
+          </StackPanel>
+
+          <Button Grid.Column="1"
+                  Classes="secundario"
+                  Content="Crear expediente"
+                  Command="{Binding CrearExpedienteCommand}"
+                  IsEnabled="{Binding !HayExpediente}"
+                  VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- ==================== Documentos ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="3">
+              <TextBlock Text="Checklist documental" Classes="seccion" />
+              <TextBlock Text="{Binding DocumentosResumen}" Classes="muted" />
+            </StackPanel>
+            <TextBlock Grid.Column="1"
+                       Text="* obligatorio"
+                       Classes="obligatorio"
+                       VerticalAlignment="Center" />
+          </Grid>
+
+          <TextBlock Text="Captura el inmueble y pulse «Crear expediente» para desbloquear el checklist."
+                     Classes="muted"
+                     IsVisible="{Binding !HayDocumentos}" />
+
+          <ItemsControl ItemsSource="{Binding Grupos}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="8" Margin="0,0,0,14">
+                  <TextBlock Text="{Binding Titulo}" Classes="subtitulo" FontSize="14.5" />
+                  <ItemsControl ItemsSource="{Binding Documentos}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Classes="fila">
+                          <Grid ColumnDefinitions="*,Auto,Auto">
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                              <TextBlock Text="{Binding Nombre}"
+                                         Classes="texto"
+                                         TextWrapping="Wrap"
+                                         VerticalAlignment="Center" />
+                              <TextBlock Text="*" Classes="obligatorio" IsVisible="{Binding Obligatorio}" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1"
+                                      Content="Entregado"
+                                      IsChecked="{Binding Entregado}"
+                                      Margin="16,0" />
+                            <CheckBox Grid.Column="2"
+                                      Content="Vigente"
+                                      IsChecked="{Binding Vigente}"
+                                      IsEnabled="{Binding Entregado}" />
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Responsable ==================== -->
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,18,*">
+          <StackPanel Grid.Column="0" Spacing="5">
+            <TextBlock Text="Responsable de la captura" Classes="etiqueta" />
+            <TextBox Text="{Binding Responsable}" Watermark="Capturista" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="5">
+            <TextBlock Text="Nota" Classes="etiqueta" />
+            <TextBlock Text="Al avanzar se registra la transición AVANZAR en el historial HITL con el responsable indicado."
+                       Classes="muted"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- ==================== Mensajes ==================== -->
+      <Border Classes="mensajeOk" IsVisible="{Binding HayMensajeOk}">
+        <TextBlock Text="{Binding MensajeOk}" Classes="ok" />
+      </Border>
+      <Border Classes="mensajeInfo" IsVisible="{Binding HayMensajeInfo}">
+        <TextBlock Text="{Binding MensajeInfo}" Foreground="#0369A1" FontSize="13" TextWrapping="Wrap" />
+      </Border>
+      <Border Classes="mensajeError" IsVisible="{Binding HayMensajeError}">
+        <TextBlock Text="{Binding MensajeError}" Classes="error" />
+      </Border>
+
+      <!-- ==================== Acciones ==================== -->
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Classes="primary"
+                Content="Guardar y avanzar a simulación →"
+                Command="{Binding GuardarYAvanzarCommand}" />
+        <TextBlock Text="Guarda los cambios de los documentos y registra la transición de etapa."
+                   Classes="muted"
+                   VerticalAlignment="Center" />
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

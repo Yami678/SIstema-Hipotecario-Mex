@@ -1,0 +1,235 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SistemaHipotecario.Views.SolicitanteView">
+
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1040" HorizontalAlignment="Left">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Paso 1 · Solicitante" Classes="titulo" />
+        <TextBlock Text="Capture los datos de identificación y laborales del solicitante. Los campos con * son obligatorios."
+                   Classes="muted" />
+      </StackPanel>
+
+      <!-- ==================== Identificación ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Identificación" Classes="seccion" />
+
+          <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Grid.Column="0" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Nombre completo *" Classes="etiqueta" />
+                <TextBox Text="{Binding Nombre}" Watermark="Ej. María López García" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="CURP *" Classes="etiqueta" />
+                <TextBox Text="{Binding Curp}"
+                         Watermark="GABS010188MDFRSL09"
+                         Classes.valido="{Binding CurpLocalOk}"
+                         Classes.invalido="{Binding CurpLocalMala}" />
+                <TextBlock Text="{Binding CurpErrorCorta}"
+                           Classes="error"
+                           FontSize="12.5"
+                           MaxWidth="260"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding CurpLocalMala}" />
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="RFC *" Classes="etiqueta" />
+                <TextBox Text="{Binding Rfc}"
+                         Watermark="GABS880101AB9"
+                         Classes.valido="{Binding RfcLocalOk}"
+                         Classes.invalido="{Binding RfcLocalMala}" />
+                <TextBlock Text="{Binding RfcErrorCorta}"
+                           Classes="error"
+                           FontSize="12.5"
+                           MaxWidth="260"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding RfcLocalMala}" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="NSS *" Classes="etiqueta" />
+                <TextBox Text="{Binding Nss}"
+                         Watermark="88010112345"
+                         Classes.valido="{Binding NssLocalOk}"
+                         Classes.invalido="{Binding NssLocalMala}" />
+                <TextBlock Text="{Binding NssErrorCorta}"
+                           Classes="error"
+                           FontSize="12.5"
+                           MaxWidth="260"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding NssLocalMala}" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+
+          <!-- Inconsistencia CURP ↔ RFC -->
+          <Border Classes="mensajeInfo" IsVisible="{Binding FechasInconsistentes}">
+            <TextBlock Text="{Binding MensajeFechas}"
+                       Foreground="#B45309"
+                       FontSize="13"
+                       TextWrapping="Wrap" />
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="secundario"
+                    Content="Validar KYC"
+                    Command="{Binding ValidarKycCommand}" />
+            <Border Classes="chip" Classes.verde="{Binding KycOk}" Classes.rojo="{Binding KycConErrores}">
+              <TextBlock Text="{Binding EstadoKycTexto}"
+                         Classes.verde="{Binding KycOk}"
+                         Classes.rojo="{Binding KycConErrores}"
+                         FontSize="13"
+                         FontWeight="Medium" />
+            </Border>
+            <TextBlock Text="Validación sintáctica de CURP, RFC y NSS contra el servicio KYC."
+                       Classes="muted"
+                       VerticalAlignment="Center" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Resultado KYC (junto al botón que lo genera) ==================== -->
+      <Border Classes="card" IsVisible="{Binding HayKyc}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Resultado de la validación KYC" Classes="seccion" />
+
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Border Classes="chip" Classes.verde="{Binding CurpOk}" Classes.rojo="{Binding CurpMal}">
+              <TextBlock Text="{Binding TextoCurp}"
+                         Classes.verde="{Binding CurpOk}"
+                         Classes.rojo="{Binding CurpMal}"
+                         FontSize="13"
+                         FontWeight="Medium" />
+            </Border>
+            <Border Classes="chip" Classes.verde="{Binding RfcOk}" Classes.rojo="{Binding RfcMal}">
+              <TextBlock Text="{Binding TextoRfc}"
+                         Classes.verde="{Binding RfcOk}"
+                         Classes.rojo="{Binding RfcMal}"
+                         FontSize="13"
+                         FontWeight="Medium" />
+            </Border>
+            <Border Classes="chip" Classes.verde="{Binding NssOk}" Classes.rojo="{Binding NssMal}">
+              <TextBlock Text="{Binding TextoNss}"
+                         Classes.verde="{Binding NssOk}"
+                         Classes.rojo="{Binding NssMal}"
+                         FontSize="13"
+                         FontWeight="Medium" />
+            </Border>
+          </StackPanel>
+
+          <ItemsControl ItemsSource="{Binding KycErrores}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding}" Classes="error" Margin="0,2" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <ItemsControl ItemsSource="{Binding KycAdvertencias}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding}" Classes="aviso" Margin="0,2" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <TextBlock Text="✓ Identificadores correctos. Puede continuar con la captura del inmueble."
+                     Classes="ok"
+                     IsVisible="{Binding KycExitoso}" />
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Ingresos ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Ingresos y actividad laboral" Classes="seccion" />
+
+          <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Grid.Column="0" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Tipo de ingreso" Classes="etiqueta" />
+                <ComboBox ItemsSource="{Binding TiposIngreso}"
+                          SelectedItem="{Binding TipoIngreso}"
+                          HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Ingreso mensual (MXN)" Classes="etiqueta" />
+                <TextBox Text="{Binding IngresoTexto}" Watermark="45,000" />
+                <TextBlock Text="{Binding IngresoFormateado}" Classes="hint" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Empresa / patrón" Classes="etiqueta" />
+                <TextBox Text="{Binding Empresa}" Watermark="Empresa X" />
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Puesto" Classes="etiqueta" />
+                <TextBox Text="{Binding Puesto}" Watermark="Analista" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Fecha de ingreso" Classes="etiqueta" />
+                <TextBox Text="{Binding FechaIngreso}" Watermark="AAAA-MM-DD" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Antigüedad (años)" Classes="etiqueta" />
+                <TextBox Text="{Binding AntiguedadTexto}" Watermark="4" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Domicilio y autorizaciones ==================== -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Domicilio y autorizaciones" Classes="seccion" />
+
+          <StackPanel Spacing="5">
+            <TextBlock Text="Domicilio del solicitante" Classes="etiqueta" />
+            <TextBox Text="{Binding Domicilio}"
+                     Watermark="Av. Principal 123, Los Mochis, Sinaloa" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Grid.Column="0" Spacing="12">
+              <CheckBox Content="Crédito mancomunado"
+                        IsChecked="{Binding Mancomunado}" />
+              <CheckBox Content="Autorización para consulta a Buró de Crédito"
+                        IsChecked="{Binding AutorizacionBuro}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="5">
+              <TextBlock Text="Fecha del comprobante de domicilio" Classes="etiqueta" />
+              <TextBox Text="{Binding ComprobanteFecha}" Watermark="AAAA-MM-DD" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== Errores ==================== -->
+      <Border Classes="mensajeError" IsVisible="{Binding HayMensajeError}">
+        <TextBlock Text="{Binding MensajeError}" Classes="error" />
+      </Border>
+
+      <!-- ==================== Acciones ==================== -->
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Classes="primary"
+                Content="Siguiente: Inmueble y documentos →"
+                Command="{Binding SiguienteCommand}"
+                IsEnabled="{Binding PuedeContinuar}" />
+        <TextBlock Text="Se habilita al completar la identificación y validar con el servicio KYC."
+                   Classes="muted"
+                   TextWrapping="Wrap"
+                   MaxWidth="420"
+                   VerticalAlignment="Center" />
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
